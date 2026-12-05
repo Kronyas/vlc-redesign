@@ -6,7 +6,7 @@
 # After a change: python extras/juxtopposed/platforms/render.py
 # (the Platforms workflow does it on main and deploys the website).
 #
-# status: released | beta | in-progress | planned | research | later
+# status: in-progress | beta | in-progress | planned | research | later
 # version, date: the latest published version and its day (none yet: leave out)
 # next: the version being prepared
 # follows: a version whose release this platform joins later (its files are added to that release when
@@ -22,135 +22,69 @@
 # The file is read by a small reader of its own (render.py): keep to this
 # shape, one "key: value" per line, lists of mappings with "- ".
 
-repository: KuchiSofts/vlc-redesign
-site: https://kuchisofts.github.io/vlc-redesign/
+repository: Kronyas/vlc-redesign
+site: https://github.com/Kronyas/vlc-redesign
 
 platforms:
   - id: windows
     name: Windows
     short: Windows
-    status: released
-    version: 0.9.4
-    date: 2026-12-02
-    next: 0.9.5
-    full: 0.9.0
+    status: in-progress
     os: windows
     requires: Windows 10 (1809) or 11, 64-bit
-    repository: KuchiSofts/vlc-redesign
-    page: https://github.com/KuchiSofts/vlc-redesign/releases/latest
+    repository: Kronyas/vlc-redesign
+    page: https://github.com/Kronyas/vlc-redesign
     notes: Installer and portable zip; small updates in the app
-    downloads:
-      - label: Installer
-        file: vlc-redesign-{version}-win64-setup.exe
-      - label: Portable
-        file: vlc-redesign-{version}-win64.zip
 
   - id: linux
     name: Linux
     short: Linux
-    status: released
-    version: 0.9.4
-    date: 2026-12-02
-    next: 0.9.5
-    full: 0.9.0
+    status: in-progress
     os: linux
     requires: glibc 2.38 (Ubuntu 24.04, Debian 13, Fedora 39 or later), x86_64 or ARM64
-    repository: KuchiSofts/vlc-redesign
-    page: https://github.com/KuchiSofts/vlc-redesign/wiki/Install-and-Update
+    repository: Kronyas/vlc-redesign
+    page: https://github.com/Kronyas/vlc-redesign
     notes: AppImage, deb, rpm and tar.xz for x86_64 and ARM64, next to the distribution's own VLC; Flatpak next
-    downloads:
-      - label: AppImage
-        file: vlc-redesign-{version}-x86_64.AppImage
-      - label: deb
-        file: vlc-redesign_{version}_amd64.deb
-        full_only: yes
-      - label: rpm
-        file: vlc-redesign-{version}-1.x86_64.rpm
-        full_only: yes
-      - label: tar.xz
-        file: vlc-redesign-{version}-linux-x86_64.tar.xz
-      - label: AppImage ARM64
-        file: vlc-redesign-{version}-aarch64.AppImage
-      - label: deb ARM64
-        file: vlc-redesign_{version}_arm64.deb
-        full_only: yes
-      - label: rpm ARM64
-        file: vlc-redesign-{version}-1.aarch64.rpm
-        full_only: yes
 
   - id: macos
     name: macOS
     short: macOS
-    status: released
-    version: 0.9.4
-    date: 2026-12-02
-    next: 0.9.5
-    full: 0.9.0
+    status: in-progress
     os: macos
     requires: macOS 12 Monterey, Apple Silicon or Intel
-    repository: KuchiSofts/vlc-redesign
-    page: https://github.com/KuchiSofts/vlc-redesign/wiki/Install-and-Update
+    repository: Kronyas/vlc-redesign
+    page: https://github.com/Kronyas/vlc-redesign
     notes: A disk image for Apple Silicon and one for Intel, signed ad hoc (macOS asks once to open it)
-    downloads:
-      - label: Apple Silicon
-        file: vlc-redesign-{version}-macos-arm64.dmg
-      - label: Intel
-        file: vlc-redesign-{version}-macos-x86_64.dmg
 
   - id: windows-arm64
     name: Windows on ARM64
     short: Windows ARM64
-    status: released
-    version: 0.9.4
-    date: 2026-12-02
-    next: 0.9.5
-    full: 0.9.0
+    status: in-progress
     os: windows-arm64
     requires: Windows 11 on ARM64
-    repository: KuchiSofts/vlc-redesign
-    page: https://github.com/KuchiSofts/vlc-redesign/wiki/Install-and-Update
+    repository: Kronyas/vlc-redesign
+    page: https://github.com/Kronyas/vlc-redesign
     notes: Native ARM64 (Snapdragon PCs): its own installer and portable zip
-    downloads:
-      - label: Installer
-        file: vlc-redesign-{version}-winarm64-setup.exe
-      - label: Portable
-        file: vlc-redesign-{version}-winarm64.zip
 
   - id: android
     name: Android (phones, tablets, TV)
     short: Android
-    status: released
-    version: 0.9.1
-    date: 2026-11-29
-    next: 0.9.5
-    follows: 0.9.4
-    full: 0.9.0
+    status: in-progress
     os: android
     requires: Android 5.0 or later
-    repository: KuchiSofts/vlc-redesign
-    page: https://github.com/KuchiSofts/vlc-redesign/wiki/Install-and-Update
+    repository: Kronyas/vlc-redesign
+    page: https://github.com/Kronyas/vlc-redesign
     notes: One APK for phones, tablets and Android TV (ARM64, ARMv7, x86, x86_64), beside VLC; not on Google Play
-    downloads:
-      - label: APK
-        file: vlc-redesign-{version}-android.apk
 
   - id: samsung-tv
     name: Samsung Smart TV (Tizen): Juxto Media Player
     short: Samsung TV
-    status: released
-    version: 0.9.0
-    date: 2026-11-28
-    next: 0.9.5
-    follows: 0.9.4
-    full: 0.9.0
+    status: in-progress
     os: tizen
     requires: Tizen 3.0 (2017 models) or later, installed from a computer in developer mode
-    repository: KuchiSofts/vlc-redesign
-    page: https://github.com/KuchiSofts/vlc-redesign/wiki/Install-and-Update#samsung-tv
+    repository: Kronyas/vlc-redesign
+    page: https://github.com/Kronyas/vlc-redesign
     notes: A player of its own inspired by VLC, in the design (the TV plays the video); the source with an install guide
-    downloads:
-      - label: Source and guide
-        file: Juxto-Media-Player-TV-{version}-source.zip
 
   - id: ios
     name: iPhone, iPad, Apple TV
@@ -159,5 +93,5 @@ platforms:
     os: ios
     requires: iOS, iPadOS, tvOS
     repository: KuchiSofts/vlc-redesign-ios
-    page: https://github.com/KuchiSofts/vlc-redesign/blob/main/docs/PLATFORMS.md
+    page: https://github.com/Kronyas/vlc-redesign
     notes: A fork of VLC for iOS, after Android

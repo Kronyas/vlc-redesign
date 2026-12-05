@@ -18,6 +18,6 @@
 // player" for GPL redistributions, and no use of the name "VideoLAN"
 // (videolan.org/legal.html). Not translated: a name. (The installation's own
 // names, folders and keys stay "VLC Redesign": an update must find them.)
-#define VLC_REDESIGN_NAME "VLC Media Player Redesign"
-#define VLC_REDESIGN_REPO "KuchiSofts/vlc-redesign"
+#define VLC_REDESIGN_NAME "Kronyas Player"
+#define VLC_REDESIGN_REPO "Kronyas/vlc-redesign"
 #define VLC_REDESIGN_REPO_URL "https://github.com/" VLC_REDESIGN_REPO

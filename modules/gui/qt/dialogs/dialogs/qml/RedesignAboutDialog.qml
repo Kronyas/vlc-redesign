@@ -153,7 +153,7 @@ T.Popup {
         id: aboutColumn
         // a screen reader names the dialog
         Accessible.role: Accessible.Dialog
-        Accessible.name: qsTr("About VLC")
+        Accessible.name: "О плеере Kronyas"
 
         // a popup does not inherit the mirroring of the window (right to left)
         LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
@@ -238,7 +238,7 @@ T.Popup {
                                 maximumLineCount: 2
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignLeft
-                                text: "VLC Media Player Redesign" // (a name: not translated)
+                                text: "Плеер Kronyas"
                                 color: root.textPrimary
                                 font.family: VLCStyle.redesign.fontFamily
                                 font.pixelSize: VLCStyle.dp(28, VLCStyle.scale)
@@ -282,7 +282,7 @@ T.Popup {
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             horizontalAlignment: Text.AlignLeft
-                            text: qsTr("Version %1 · based on VLC %2").arg(RedesignUpdater.currentVersion).arg(AboutModel.version.split(" ")[0])
+                            text: "Версия %1 · движок VLC %2".arg(RedesignUpdater.currentVersion).arg(AboutModel.version.split(" ")[0])
                             color: root.textMuted
                             font.family: VLCStyle.redesign.fontFamily
                             font.pixelSize: VLCStyle.dp(13, VLCStyle.scale)
@@ -363,7 +363,7 @@ T.Popup {
                     }
                 }
 
-                // The design credit (CC BY 4.0), first and in full
+                // This build, in Russian. One credit line stays: the screen design is CC BY 4.0.
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: designColumn.implicitHeight + 2 * VLCStyle.dp(18, VLCStyle.scale)
@@ -381,25 +381,19 @@ T.Popup {
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
                             horizontalAlignment: Text.AlignLeft
-                            textFormat: Text.StyledText
-                            text: qsTr("Interface designed by <font color=\"%1\">Juxtopposed</font>").arg(VLCStyle.redesign.accent)
+                            text: "Видео, музыка, фото и гифки в одном окне"
                             color: root.textPrimary
                             font.family: VLCStyle.redesign.fontFamily
                             font.pixelSize: VLCStyle.dp(16, VLCStyle.scale)
                             font.weight: Font.Medium
                         }
                         Body {
-                            text: qsTr("Every screen comes from the \"VLC Redesign (Community)\" Figma file, licensed under CC BY 4.0. It was adapted to Qt and its icons were redrawn.")
+                            text: "Фотография открывается как фото, а не как однокадровое видео. Колесо приближает, картинку можно сдвинуть, стрелки влево и вправо переключают файлы."
                         }
-                        Flow {
-                            Layout.fillWidth: true
-                            spacing: VLCStyle.dp(18, VLCStyle.scale)
-                            Link { text: qsTr("YouTube channel"); url: "https://www.youtube.com/@juxtopposed" }
-                            Link { text: qsTr("The redesign video"); url: "https://www.youtube.com/watch?v=ERFeOgqk324" }
-                            Link { text: qsTr("Figma file"); url: "https://www.figma.com/community/file/1691465999134370980" }
-                            Link { text: qsTr("Website"); url: "https://juxtopposed.com" }
-                            Link { text: qsTr("CC BY 4.0"); url: "https://creativecommons.org/licenses/by/4.0/" }
+                        Body {
+                            text: "Оформление экранов основано на дизайне Juxtopposed (CC BY 4.0). Движок — VLC. Это сборка Kronyas."
                         }
+                        Link { text: "Лицензия оформления, CC BY 4.0"; url: "https://creativecommons.org/licenses/by/4.0/" }
                     }
                 }
 
@@ -408,13 +402,8 @@ T.Popup {
                     spacing: VLCStyle.dp(6, VLCStyle.scale)
 
                     CreditText {
-                        prefix: qsTr("First implementation by")
-                        linkText: "MrDouglax"
-                        url: "https://github.com/SrDouglax/JuxtopposedVLC"
-                    }
-                    CreditText {
-                        prefix: qsTr("Built on VLC media player by")
-                        linkText: qsTr("the VideoLAN team and contributors")
+                        prefix: "Сделано на движке"
+                        linkText: "VLC от VideoLAN и участников"
                         url: "https://www.videolan.org/"
                     }
                     // The other platforms, from the copy of platforms.yml built
@@ -442,7 +431,7 @@ T.Popup {
                         Layout.topMargin: VLCStyle.dp(6, VLCStyle.scale)
                         color: root.textMuted
                         font.pixelSize: VLCStyle.dp(12, VLCStyle.scale)
-                        text: qsTr("An unofficial build, not affiliated with or endorsed by VideoLAN or Juxtopposed. VLC, VLC media player and the cone logo are trademarks of VideoLAN. Free software under the GNU GPL v2 or later.")
+                        text: "Неофициальная сборка. Не VideoLAN и не страница автора дизайна. Знаки VLC принадлежат VideoLAN. Свободная программа, GPL-2.0 или новее."
                     }
                 }
             }
@@ -454,7 +443,7 @@ T.Popup {
             spacing: VLCStyle.dp(8, VLCStyle.scale)
 
             Widgets.RedesignButton {
-                text: qsTr("Licenses & authors")
+                text: "Лицензии и авторы"
                 onClicked: { root.close(); DialogsProvider.nativeAboutDialog() }
             }
             Widgets.RedesignButton {
@@ -464,7 +453,7 @@ T.Popup {
             Item { Layout.fillWidth: true }
             Widgets.RedesignButton {
                 accent: true
-                text: qsTr("Close")
+                text: "Закрыть"
                 onClicked: root.close()
             }
         }
