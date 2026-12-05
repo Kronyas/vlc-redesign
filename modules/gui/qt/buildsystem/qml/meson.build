@@ -244,6 +244,7 @@ qml_modules += {
     '../../player/qml/LibraryMiniPlayer.qml',
        '../../player/qml/PIPPlayer.qml',
        '../../player/qml/MusicView.qml',
+       '../../player/qml/ImageView.qml',
     '../../player/qml/AudioContent.qml',
     '../../player/qml/ArtworkBackdrop.qml',
     '../../player/qml/IdleScene.qml',

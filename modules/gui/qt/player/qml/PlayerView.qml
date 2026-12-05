@@ -339,8 +339,15 @@ FocusScope {
             bottomMargin: rootPlayer._videoBottomInset
         }
 
+        // A still picture uses ImageView in this same player, not the video surface.
+        readonly property bool _stillImage: {
+            const name = Player.url.toString()
+            return /\.(jpe?g|jpe|jfif|png|gif|webp|bmp|tiff?|ico|avif|heic|heif)([?#].*)?$/i.test(name)
+        }
+
         // casting: the card (castingCard) instead of the cover
-        sourceComponent: MainCtx.hasEmbededVideo ? videoComponent
+        sourceComponent: _stillImage ? imageComponent
+                       : MainCtx.hasEmbededVideo ? videoComponent
                        : (Player.rendererManager.useRenderer && !Player.rendererManager.displayHere)
                          ? castingComponent
                          : rootPlayer._nothingPlays ? idleComponent : audioComponent
@@ -351,6 +358,22 @@ FocusScope {
         property real topPadding: (anchors.top === parent.top) ? topBar.height : 0
         property real bottomPadding: (anchors.bottom === parent.bottom) ? controlBar.height : 0
 
+
+        Component {
+            id: imageComponent
+
+            ImageView {
+                focus: true
+                source: Player.url
+                title: Player.url.fileName ? Player.url.fileName : ""
+                onStepRequested: (delta) => {
+                    if (delta > 0 && MainPlaylistController.hasNext)
+                        MainPlaylistController.next()
+                    else if (delta < 0 && MainPlaylistController.hasPrev)
+                        MainPlaylistController.prev()
+                }
+            }
+        }
 
         Component {
             id: videoComponent
